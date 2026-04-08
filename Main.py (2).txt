@@ -1,0 +1,192 @@
+!pip install mysql-connector-python
+import mysql.connector
+
+print("✅ mysql.connector working")
+
+import pymysql
+
+conn = pymysql.connect(
+    host="127.0.0.1",
+    user="root",
+    password="115599",
+    database="vishal"
+)
+
+cursor = conn.cursor()
+
+cursor.execute("""
+CREATE TABLE students (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(50),
+    age INT
+)
+""")
+
+print("✅ Table created")
+
+import mysql.connector
+
+conn = mysql.connector.connect(
+    host="localhost",
+    user="root",
+    password="115599",
+    database="aryan"
+)
+
+print("✅ Connected")
+import pymysql
+
+conn = pymysql.connect(
+    host="127.0.0.1",
+    user="root",
+    password="115599",
+    database="vishal"
+)
+
+cursor = conn.cursor()
+
+cursor.execute("SELECT DATABASE()")
+print(cursor.fetchone())
+
+conn.close()
+import pymysql
+
+conn = pymysql.connect(
+    host="127.0.0.1",
+    user="root",
+    password="115599",
+    database="vishal"
+)
+
+cursor = conn.cursor()
+
+# 🔥 Run query FIRST
+cursor.execute("SELECT * FROM student")
+
+for row in cursor.fetchall():
+    print(row)
+
+# 🔒 Close AFTER everything
+conn.close()
+import pymysql
+
+conn = pymysql.connect(
+    host="127.0.0.1",
+    user="root",
+    password="115599",
+    database="vishal"
+)
+
+cursor = conn.cursor()
+
+# 🔥 Run query FIRST
+cursor.execute("SELECT * FROM student")
+
+for row in cursor.fetchall():
+    print(row)
+
+# 🔒 Close AFTER everything
+conn.close()
+conn = get_connection()
+cursor = conn.cursor()
+
+cursor.execute("DESCRIBE student")
+for row in cursor.fetchall():
+    print(row)
+
+conn.close()
+import  pymysql 
+
+# Establishing the connection
+mydb = pymysql.connect( 
+    host="localhost",
+    user="root",
+    password="115599",
+    database="vishal"
+)
+
+# Displaying the Menu
+print("Press 1 for Input record")
+print("Press 2 for Select record by rollno")
+print("Press 3 for Update record by rollno")
+print("Press 4 for Delete record by rollno")
+
+mych = input("Enter Your Choice : ")
+
+# 1. INSERT RECORD
+if mych == "1":
+    rno = int(input("Enter Rollno : "))
+    nm = input("Enter name : ")
+    fees = int(input("Enter fees : "))
+    city = input("Enter city : ")
+
+    mycursor = mydb.cursor()
+
+    sql = "INSERT INTO student (rollno, name, fees, city) VALUES (%s, %s, %s, %s)"
+    val = (rno, nm, fees, city)
+
+    mycursor.execute(sql, val)
+    mydb.commit()
+
+    print("✅ 1 record inserted")
+
+# 2. SELECT RECORD
+elif mych == "2":
+    rno = int(input("Enter Rollno : "))
+
+    mycursor = mydb.cursor()
+
+    sql = "SELECT * FROM student WHERE rollno=%s"
+    mycursor.execute(sql, (rno,))
+
+    result = mycursor.fetchall()
+
+    for row in result:
+        print(row)
+
+# 3. UPDATE RECORD
+elif mych == "3":
+    rno = int(input("Enter Rollno : "))
+    nm = input("Enter new name : ")
+    fees = int(input("Enter new fees : "))
+    city = input("Enter new city : ")
+
+    mycursor = mydb.cursor()
+
+    sql = "UPDATE student SET name=%s, fees=%s, city=%s WHERE rollno=%s"
+    val = (nm, fees, city, rno)
+
+    mycursor.execute(sql, val)
+    mydb.commit()
+
+    print("✅ Record Updated")
+
+# 4. DELETE RECORD
+elif mych == "4":
+    rno = int(input("Enter Rollno : "))
+
+    mycursor = mydb.cursor()
+
+    sql = "DELETE FROM student WHERE rollno=%s"
+    mycursor.execute(sql, (rno,))
+    mydb.commit()
+
+    print("✅ Record Deleted")
+
+else:
+    print("❌ Invalid Choice")
+
+# Close connection
+mydb.close()
+
+output of above code is 
+Press 1 for Input record
+Press 2 for Select record by rollno
+Press 3 for Update record by rollno
+Press 4 for Delete record by rollno
+Enter Your Choice :  1
+Enter Rollno :  116
+Enter name :  rajvir
+Enter fees :  256782
+Enter city :  jaipur
+✅ 1 record inserted
